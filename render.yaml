@@ -1,0 +1,19 @@
+services:
+  - type: background
+    name: telegram-forward-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: SUPER_ADMINS
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: LOG_CHANNEL
+        sync: false
+      - key: PORT
+        value: 8080
+      - key: PYTHON_VERSION
+        value: 3.11.0
